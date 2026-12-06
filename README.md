@@ -35,7 +35,7 @@ A release is published only when the catalog has changed, so its ETag changes on
 
 ## Building
 
-The build is a C# file-based app, and needs the .NET 10 SDK or later:
+The build is a C# file-based app, and needs the .NET 11 SDK or later:
 
 ```
 dotnet run build/build.cs -- <IPRD catalog.json> ids.json stations.json
