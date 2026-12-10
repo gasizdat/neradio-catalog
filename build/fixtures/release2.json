@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-09T21:03:48Z",
+  "stations": [
+    {"id": "ad-flaix-93-8-8cae22a3", "name": "Flaix 93.8", "country": "Andorra", "language": [], "genres": ["Hits", "Pop"], "website": "https://flaixandorra.com", "streams": [{"url": "https://streaming.giraweb.com/8020/stream", "format": "Unknown", "bitrate": 0, "reliability": 0.95}], "tags": ["Hits", "Pop"], "lastChecked": "2026-12-09T21:03:48Z", "logo": "https://flaixandorra.com/continguts/multimedia/imatges/FLAIX_FM_AND_36yrt0u7hu680.png", "source": "streams/ad/ad.m3u"},
+    {"id": "de-mover-fm-00000010", "name": "Mover FM", "country": "Germany", "language": ["German"], "genres": [], "website": "", "streams": [{"url": "https://new.example/mover", "format": "Unknown", "bitrate": 0, "reliability": 0.95}], "tags": [], "lastChecked": "2026-12-09T21:03:48Z", "logo": "", "source": "streams/de/de.m3u"},
+    {"id": "de-twin-fm-00000011", "name": "Twin FM", "country": "Germany", "language": ["German"], "genres": [], "website": "", "streams": [{"url": "http://twin3.example/a", "format": "Unknown", "bitrate": 0, "reliability": 0.95}], "tags": [], "lastChecked": "2026-12-09T21:03:48Z", "logo": "", "source": "streams/de/de.m3u"},
+    {"id": "fr-solo-fm-00000012", "name": "Solo FM", "country": "France", "language": ["French"], "genres": [], "website": "", "streams": [{"url": "http://solo1.example/new", "format": "Unknown", "bitrate": 0, "reliability": 0.95}], "tags": [], "lastChecked": "2026-12-09T21:03:48Z", "logo": "", "source": "streams/fr/fr.m3u"},
+    {"id": "fr-solo-fm-00000013", "name": "Solo FM", "country": "France", "language": ["French"], "genres": [], "website": "", "streams": [{"url": "http://solo2.example/new", "format": "Unknown", "bitrate": 0, "reliability": 0.95}], "tags": [], "lastChecked": "2026-12-09T21:03:48Z", "logo": "", "source": "streams/fr/fr.m3u"},
+    {"id": "gr-radio-x-00000014", "name": "RADIO X", "country": "Greece", "language": ["Greek"], "genres": [], "website": "", "streams": [{"url": "http://x.example/new", "format": "Unknown", "bitrate": 0, "reliability": 0.95}], "tags": [], "lastChecked": "2026-12-09T21:03:48Z", "logo": "", "source": "streams/gr/gr.m3u"},
+    {"id": "us-newcomer-fm-00000015", "name": "Newcomer FM", "country": "United States", "language": ["English"], "genres": [], "website": "", "streams": [{"url": "http://newcomer.example/live", "format": "Unknown", "bitrate": 0, "reliability": 0.5}], "tags": [], "lastChecked": "2026-12-09T21:03:48Z", "logo": "", "source": "streams/us/us.m3u"}
+  ]
+}

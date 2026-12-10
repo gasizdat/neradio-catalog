@@ -1,0 +1,66 @@
+name: Build the catalog
+
+# Thursdays, the day after IPRD's own weekly build, and by hand.
+on:
+  schedule:
+    - cron: "0 6 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.x"
+
+      - name: Test the build
+        run: dotnet run build/build.cs -- --test
+
+      - name: Read IPRD at the commit main points to
+        run: |
+          commit=$(git ls-remote https://github.com/iprd-org/IPRD refs/heads/main | cut -f1)
+          echo "IPRD_COMMIT=$commit" >> "$GITHUB_ENV"
+          curl -fsSL -o "$RUNNER_TEMP/iprd.json" \
+            "https://raw.githubusercontent.com/iprd-org/IPRD/$commit/docs/site_data/metadata/catalog.json"
+
+      - name: Build
+        run: dotnet run build/build.cs -- "$RUNNER_TEMP/iprd.json" ids.json stations.json
+
+      # A new asset gets a new ETag, so an unchanged catalog must not be published again.
+      - name: Compare with the latest release
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release download --pattern stations.json.gz --dir "$RUNNER_TEMP/latest" \
+             && gunzip -c "$RUNNER_TEMP/latest/stations.json.gz" | cmp -s - stations.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "The catalog hasn't changed: nothing to publish."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish
+        if: steps.compare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ids.json
+          git diff --cached --quiet || git commit -m "Update the IDs for IPRD ${IPRD_COMMIT:0:7}"
+          git push
+          tag=$(date -u +%F)
+          if gh release view "$tag" > /dev/null 2>&1; then tag="$tag-$GITHUB_RUN_NUMBER"; fi
+          gzip -9 -n -c stations.json > stations.json.gz
+          gh release create "$tag" stations.json.gz --title "$tag" --latest \
+            --notes "Built from IPRD commit https://github.com/iprd-org/IPRD/commit/$IPRD_COMMIT"

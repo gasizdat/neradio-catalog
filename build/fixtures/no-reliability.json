@@ -1,0 +1,7 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-09T21:03:48Z",
+  "stations": [
+    {"id": "ad-flaix-93-8-8cae22a3", "name": "Flaix 93.8", "country": "Andorra", "genres": ["Hits", "Pop"], "streams": [{"url": "https://streaming.giraweb.com/8020/stream", "format": "Unknown", "bitrate": 0}], "logo": "", "source": "streams/ad/ad.m3u"}
+  ]
+}
